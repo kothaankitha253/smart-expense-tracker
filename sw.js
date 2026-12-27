@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "smart-wallet-v2";
+const CACHE_NAME = "smart-wallet-v3";
 
 const FILES = [
   "./",
@@ -7,7 +6,7 @@ const FILES = [
   "./Style.Css",
   "./Script.js",
   "./manifest.json",
-  "./icon-192.png",
+  "./icon-192-1.png",
   "./icon-512.png"
 ];
 
@@ -25,7 +24,10 @@ self.addEventListener("activate", event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => key.startsWith("smart-wallet-") && key !== CACHE_NAME)
+          .filter(key =>
+            key.startsWith("smart-wallet-") &&
+            key !== CACHE_NAME
+          )
           .map(key => caches.delete(key))
       )
     )
@@ -37,8 +39,8 @@ self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      return cached || fetch(event.request);
-    })
+    caches.match(event.request).then(cached =>
+      cached || fetch(event.request)
+    )
   );
 });
