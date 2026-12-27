@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #9274dc;
+    --dark: #493477;
+    --light: #f5f1ff;
+    --background: #f8f7fc;
+    --green: #28a879;
+    --red: #ef7184;
+    --text: #302849;
+    --muted: #918aa4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding-bottom: 90px;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 18px;
+}
+
+.app-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.app-header h1 {
+    font-size: 20px;
+    color: var(--dark);
+}
+
+.profile-icon {
+    background: var(--light);
+    border-radius: 50%;
+    padding: 12px;
+    font-size: 22px;
+}
+
+.container {
+    padding: 0 16px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.balance-card {
+    background: linear-gradient(135deg, #9274dc, #b9a3f2);
+    color: white;
+    padding: 25px;
+    border-radius: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(146, 116, 220, 0.2);
+}
+
+.balance-card p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.balance-card h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.summary {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.summary-card {
+    flex: 1;
+    background: white;
+    padding: 18px 12px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(40, 30, 70, 0.05);
+}
+
+.summary-card p {
+    font-size: 12px;
+}
+
+.summary-card h3 {
+    font-size: 18px;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.income h3 {
+    color: var(--green);
+}
+
+.expense h3 {
+    color: var(--red);
+}
+
+.form-section,
+.history,
+.analytics,
+.budget-section {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(40, 30, 70, 0.05);
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: var(--dark);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e8e2f4;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fcfbff;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#transaction-list {
+    list-style: none;
+}
+
+#transaction-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid #f0edf5;
+}
+
+.chart-card,
+.budget-card {
+    background: #fcfbff;
+    border: 1px solid #eee8fa;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 15px;
+}
+
+.chart-card h3 {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.chart-card canvas {
+    max-width: 100%;
+}
+
+.budget-card p {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.budget-card button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #eee8fa;
+    border-radius: 20px;
+    margin-top: 16px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #9274dc, #b9a3f2);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 5px;
+    box-shadow: 0 -4px 15px rgba(40, 30, 70, 0.08);
+    z-index: 100;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 19px;
+}
+
+.bottom-nav span {
+    font-size: 11px;
+}
+
+@media (max-width: 360px) {
+    .app-header h1 {
+        font-size: 17px;
+    }
+
+    .balance-card h2 {
+        font-size: 27px;
+    }
+
+    .summary-card h3 {
+        font-size: 15px;
+    }
+}

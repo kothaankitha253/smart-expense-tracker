@@ -1,0 +1,10 @@
+
+{
+  "name": "Smart Expense Tracker",
+  "short_name": "Smart Wallet",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f1ff",
+  "theme_color": "#9274dc",
+  "orientation": "portrait"
+}
