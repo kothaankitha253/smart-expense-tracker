@@ -1,12 +1,14 @@
 
-const CACHE_NAME = "smart-wallet-v1";
+const CACHE_NAME = "smart-wallet-v2";
 
 const FILES = [
   "./",
   "./index.html",
   "./Style.Css",
   "./Script.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
@@ -15,6 +17,20 @@ self.addEventListener("install", event => {
       cache.addAll(FILES)
     )
   );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key.startsWith("smart-wallet-") && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
 });
 
 self.addEventListener("fetch", event => {
